@@ -116,17 +116,21 @@ h1 span,h2 span,.big span{color:var(--gold);text-shadow:0 0 30px rgba(255,200,40
 .sl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:4;cursor:ew-resize}
 .lb{position:absolute;bottom:14px;z-index:3;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:rgba(5,4,3,.75);padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.14)}
 .lb.l{left:14px}.lb.r{right:14px;color:var(--gold2);border-color:var(--line2)}
-.alunos{display:grid;gap:14px;max-width:460px;margin:22px auto 0}
-@media(min-width:900px){.alunos{max-width:940px;grid-template-columns:1fr 1fr;align-items:start}}
-.al-card{border-radius:22px;border:1px solid var(--line);background:var(--card);padding:8px 8px 0;text-align:left}
-.sl.tall{box-shadow:none}
-.sl.tall img{object-position:center 25%}
-.duo{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line2)}
-.duo img{width:100%;display:block}
-.duo .lb{top:10px;bottom:auto}
-.al-card figcaption{display:flex;justify-content:space-between;align-items:center;padding:12px 8px}
-.al-card figcaption b{font-size:15px;font-weight:800}
-.al-card figcaption span{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#160f00;background:var(--grad);padding:5px 10px;border-radius:999px}
+.proof{margin:34px calc(var(--pad)*-1) 0}
+.plab{font-size:14px;color:var(--mut);margin-bottom:12px;padding-inline:var(--pad)}
+.plab b{color:var(--txt);font-weight:800}
+.strip{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strip-t{display:flex;gap:10px;width:max-content;animation:mq 40s linear infinite}
+.strip:hover .strip-t{animation-play-state:paused}
+.sc{position:relative;height:150px;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#000;flex:0 0 auto;padding:0;cursor:zoom-in}
+.sc img{height:100%;width:auto;display:block}
+.sc .ch{position:absolute;left:8px;bottom:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:var(--grad);color:#160f00}
+.sc .ab{position:absolute;top:8px;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:rgba(5,4,3,.72);color:#fff}
+.sc .ab.a{left:8px}.sc .ab.d{right:8px;color:var(--gold2)}
+@media(min-width:900px){.proof{margin-inline:0}.sc{height:180px}}
+#ph{width:min(760px,calc(100vw - 24px))}
+#ph img{width:100%;border-radius:18px;border:1px solid var(--line2)}
+#ph p{text-align:center;font-weight:800;margin-top:10px;font-size:14px}
 .rcap{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
 .rcap b{color:var(--txt)}
 .disc{font-size:11.5px;color:rgba(255,244,220,.38);margin-top:10px;text-align:center}
@@ -288,30 +292,9 @@ dialog[open] .mdi{animation:fade .45s var(--ease)}
     </div>
     <p class="rcap"><b>Criador</b> · do Método Apolo</p>
   </div>
-  <p class="big" style="margin-top:46px">E não foi <span>só comigo.</span></p>
-  <p class="sub">Alunos que pegaram o método e aplicaram.</p>
-  <div class="alunos">
-    <figure class="al-card">
-      <div class="sl tall">
-        <img src="src/img/antes2.jpeg" alt="Aluno 01, antes" loading="lazy">
-        <img class="af" src="src/img/depois2.jpeg" alt="Aluno 01, depois" loading="lazy">
-        <span class="lb l">Antes</span><span class="lb r">Depois</span><div class="ln"></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do aluno 01">
-      </div>
-      <figcaption><b>Aluno 01</b><span>Shape</span></figcaption>
-    </figure>
-    <figure class="al-card">
-      <div class="duo"><img src="src/img/antesedepois2.jpeg" alt="Antes e depois do aluno 02" loading="lazy"><span class="lb l">Antes</span><span class="lb r">Depois</span></div>
-      <figcaption><b>Aluno 02</b><span>Cabelo e barba</span></figcaption>
-    </figure>
-    <figure class="al-card">
-      <div class="duo"><img src="src/img/antesedepois4.jpeg" alt="Antes e depois do aluno 03" loading="lazy"><span class="lb l">Antes</span><span class="lb r">Depois</span></div>
-      <figcaption><b>Aluno 03</b><span>Pele</span></figcaption>
-    </figure>
-    <figure class="al-card">
-      <div class="duo"><img src="src/img/antesedepois6.jpeg" alt="Antes e depois do aluno 04" loading="lazy"><span class="lb l">Antes</span><span class="lb r">Depois</span></div>
-      <figcaption><b>Aluno 04</b><span>Rosto e cabelo</span></figcaption>
-    </figure>
+  <div class="proof">
+    <p class="plab"><b>E não foi só comigo.</b> Alunos que aplicaram:</p>
+    <div class="strip" id="strip"><div class="strip-t" id="stript"></div></div>
   </div>
   <div class="cta"><a class="btn" href="https://pay.cakto.com.br/wgzw8fh_1246972" target="_blank" rel="noopener"><span>Quero ser o próximo</span><i>→</i></a></div>
   <p class="disc">Resultados variam conforme o ponto de partida e a constância de cada um.</p>
@@ -383,6 +366,8 @@ dialog[open] .mdi{animation:fade .45s var(--ease)}
 
 <div class="sticky" id="sticky"><a class="btn" href="https://pay.cakto.com.br/wgzw8fh_1246972" target="_blank" rel="noopener"><span>Começar meu glow up · R$ 27</span><i>→</i></a></div>
 
+<dialog id="ph" aria-label="Foto do aluno"><img id="phimg" alt=""><p id="phcap"></p></dialog>
+
 <dialog id="md" aria-label="Prévia do módulo">
   <div class="mdi">
     <button class="mdx" id="mdx" type="button" aria-label="Fechar">✕</button>
@@ -426,6 +411,15 @@ $$('.sl').forEach(sl=>{const inp=sl.querySelector('input');let user=false;
  inp.addEventListener('input',e=>{user=true;setP(+e.target.value)});
  if(!RM)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const t0=performance.now()+300;
   (function a(t){if(user)return;const k=clamp((t-t0)/2600,0,1);if(k>=1){setP(50);return}setP(Math.round(50+Math.sin(k*Math.PI*2)*38*(1-k*.4)));requestAnimationFrame(a)})(performance.now())},{threshold:.5}).observe(sl)});
+
+/* prova social: faixa que corre sozinha */
+const AL=[['antesedepois2.jpeg','Cabelo e barba'],['antesedepois4.jpeg','Pele'],['antesedepois6.jpeg','Rosto e cabelo']];
+const sc=a=>`<button type="button" class="sc" data-src="src/img/${a[0]}" data-cap="${a[1]}"><img src="src/img/${a[0]}" alt="Antes e depois de aluno: ${a[1]}" loading="lazy" draggable="false"><span class="ab a">Antes</span><span class="ab d">Depois</span><span class="ch">${a[1]}</span></button>`;
+const row=[...AL,...AL].map(sc).join('');
+$('#stript').innerHTML=row+row;
+const ph=$('#ph');
+$('#strip').addEventListener('click',e=>{const b=e.target.closest('.sc');if(!b)return;$('#phimg').src=b.dataset.src;$('#phcap').textContent=b.dataset.cap;ph.showModal()});
+ph.addEventListener('click',()=>ph.close());
 
 /* área de membros: trilho que corre sozinho, para quando você toca */
 const MD=[
