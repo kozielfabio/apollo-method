@@ -102,7 +102,7 @@ h1 span,h2 span,.big span{color:var(--gold);text-shadow:0 0 30px rgba(255,200,40
 .qz{margin-top:22px;border-radius:22px;border:1px solid var(--line2);background:var(--card);padding:20px 16px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .qh{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
 .qh b{color:var(--gold2)}
-.qbar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}
+.qbar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
 .qbar i{height:4px;border-radius:4px;background:rgba(255,206,60,.15);transition:background .4s}
 .qbar i.on{background:var(--gold);box-shadow:0 0 10px rgba(255,200,40,.5)}
 .qb{transition:opacity .22s,transform .22s var(--ease)}
@@ -118,20 +118,17 @@ h1 span,h2 span,.big span{color:var(--gold);text-shadow:0 0 30px rgba(255,200,40
 .gsr svg{width:100%;height:100%;transform:rotate(-90deg)}
 .gsr circle{fill:none;stroke-width:10}
 .gsr .t{stroke:rgba(255,206,60,.12)}
-.gsr .v{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1.4s var(--ease);filter:drop-shadow(0 0 8px rgba(255,200,40,.5))}
+.gsr .pt{stroke:rgba(255,206,60,.3);stroke-linecap:round}
+.gsr .v{stroke:var(--gold);stroke-linecap:round;transition:stroke-dasharray 1.4s var(--ease);filter:drop-shadow(0 0 8px rgba(255,200,40,.5))}
 .gsr div{position:absolute;inset:0;display:grid;place-content:center}
 .gsr b{font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.gsr .tgt{position:absolute;left:28px;top:16px;transform:translate(-50%,-50%);font-style:normal;font-size:11px;font-weight:800;color:var(--gold2);background:rgba(8,6,2,.9);border:1px solid var(--line2);border-radius:999px;padding:2px 7px}
 .gsr span{font-size:10px;font-weight:800;color:var(--mut);letter-spacing:.16em}
 .qr .lv{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
 .qr h3{font-size:clamp(1.7rem,7vw,2.1rem);font-weight:800;letter-spacing:-.045em;margin-top:2px}
-.qr>p{color:rgba(255,244,220,.82);font-size:15.5px;margin:6px auto 0;max-width:420px}
-.rx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0;text-align:left}
-.rx div{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:rgba(8,6,2,.7)}
-.rx small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.rx b{display:block;font-size:15px;margin-top:3px;line-height:1.25}
-.rx .w b{color:#ff9b9b}.rx .n b{color:var(--gold2)}
+.qr>p{color:rgba(255,244,220,.82);font-size:15.5px;margin:8px auto 18px;max-width:380px}
+.qr>p b{color:var(--gold2)}
 .qr .btn{margin-inline:auto}
-.qre{background:none;border:0;color:var(--mut);font-size:13px;font-weight:700;margin-top:12px;cursor:pointer;padding:6px}
 .after{color:var(--mut);font-size:17px;margin-top:10px}
 
 /* como funciona */
@@ -270,18 +267,18 @@ dialog[open] .mdi{animation:fade .45s var(--ease)}
   <p class="hk">Tua aparência <span>fala antes de você.</span></p>
   <p class="hp">Pele · Cabelo · Rosto · Postura · Shape</p>
 </div>
-<a class="go" href="#quiz" aria-label="Ver o resto da página"><span class="sw"><i></i></span><b><span class="m">Arrasta pra cima</span><span class="d">Rola pra baixo</span></b><small>Teu Glow Score em 10 segundos</small></a>
+<a class="go" href="#quiz" aria-label="Ver o resto da página"><span class="sw"><i></i></span><b><span class="m">Arrasta pra cima</span><span class="d">Rola pra baixo</span></b><small>Teu Glow Score em 15 segundos</small></a>
 </header>
 
 <div class="tapes" aria-hidden="true"><div class="tape t1"><div class="tape-t" id="tape1"></div></div><div class="tape t2"><div class="tape-t rev" id="tape2"></div></div></div>
 
 <section id="quiz"><div class="wrap nar">
-  <div class="eye"><b>✦</b>Diagnóstico · 3 perguntas</div>
+  <div class="eye"><b>✦</b>Diagnóstico · 5 perguntas</div>
   <h2>Qual o teu <span>Glow Score?</span></h2>
   <p class="sub">Responde rápido. Ninguém tá vendo.</p>
   <div class="qz" id="qz">
-    <div class="qh"><span id="qn">Pergunta 1 de 3</span><b>Glow Score</b></div>
-    <div class="qbar" id="qbar"><i class="on"></i><i></i><i></i></div>
+    <div class="qh"><span id="qn">Pergunta 1 de 5</span><b>Glow Score</b></div>
+    <div class="qbar" id="qbar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     <div class="qb" id="qb"></div>
   </div>
   <p class="big">Você não é feio por destino. <span>É feio por descuido.</span></p>
@@ -432,28 +429,28 @@ const T1=['Deixa de ser feio','Arruma a postura','Para de travar','Vira homem'],
 $('#tape1').innerHTML=[...T1,...T1,...T1,...T1].map(t=>`<span>${t}</span><i>✦</i>`).join('');
 $('#tape2').innerHTML=[...T2,...T2,...T2,...T2].map(t=>`<span>${t}</span><i>✦</i>`).join('');
 
-/* quiz: 3 perguntas */
+/* quiz: 5 perguntas, nenhuma resposta de quem já tá satisfeito */
 const CK='https://pay.cakto.com.br/wgzw8fh_1246972';
 const Q=[
- {p:'Rosto e pele',q:'Quando alguém tira foto de você…',o:[['Fujo ou escondo o rosto',0],['Só saio bem de um ângulo',1],['Saio tranquilo',2]]},
- {p:'Cabelo e estilo',q:'Teu cabelo e tua roupa hoje…',o:[['Corte aleatório, roupa qualquer',0],['Até ok, mas sem pensar muito',1],['Pensados pra mim',2]]},
- {p:'Postura e confiança',q:'Na hora de falar com ela…',o:[['Travo e nem tento',0],['Falo, mas inseguro',1],['Chego tranquilo',2]]}];
-const NX={'Rosto e pele':'Pele + Rosto','Cabelo e estilo':'Módulo Cabelo','Postura e confiança':'Postura + Mentalidade'};
+ {p:'Pele',q:'Tua pele hoje…',o:['Oleosa, com espinha e marca','Tem dia bom, tem dia ruim','Ok, mas sem rotina nenhuma']},
+ {p:'Cabelo',q:'Teu cabelo…',o:['Não sei que corte combina comigo','Só fica bom saindo da barbearia','Até gosto, mas sei que dá pra melhorar']},
+ {p:'Rosto',q:'Quando tiram foto tua…',o:['Fujo ou escondo o rosto','Só saio bem de um ângulo','Saio ok, mas nunca como eu queria']},
+ {p:'Postura e shape',q:'Teu corpo e tua postura…',o:['Ombro caído e corpo sem forma','Treino, mas não vejo diferença','Dá pro gasto, mas não chama atenção']},
+ {p:'Comunicação',q:'Na hora de se comunicar…',o:['Travo e evito falar','Falo, mas inseguro','Falo, mas sinto que falta presença']}];
 const qb=$('#qb'),qn=$('#qn'),qbi=$$('#qbar i');let qi=0,ans=[];
 function swap(fn){if(RM){fn();return}qb.classList.add('out');setTimeout(()=>{fn();qb.classList.remove('out')},200)}
-function drawQ(){const it=Q[qi];qn.textContent=`Pergunta ${qi+1} de 3`;qbi.forEach((x,k)=>x.classList.toggle('on',k<=qi));
- qb.innerHTML=`<h3>${it.q}</h3><div class="qo">${it.o.map((o,j)=>`<button type="button" data-j="${j}"><b>${'ABC'[j]}</b>${o[0]}</button>`).join('')}</div>`}
-function drawR(){const pts=ans.map((j,i)=>Q[i].o[j][1]),sum=pts.reduce((a,b)=>a+b,0),sc=Math.min(97,28+sum*11);let wi=0;pts.forEach((v,i)=>{if(v<pts[wi])wi=i});
- const T=sc<45?['Invisível.','Você tá bem abaixo do teu potencial. E é aqui que cada ajuste aparece mais.']:sc<65?['Comum.','Você não é feio. Você é comum. E comum ninguém lembra.']:sc<85?['Quase lá.','Faltam os ajustes que separam o cara ok do cara que ninguém esquece.']:['Acima da média.','Você já tá na frente. O Apolo te leva pro topo.'];
- qn.textContent='Resultado';qbi.forEach(x=>x.classList.add('on'));const C=2*Math.PI*58;
- qb.innerHTML=`<div class="qr"><div class="gsr"><svg viewBox="0 0 140 140"><circle class="t" cx="70" cy="70" r="58"/><circle class="v" id="gv" cx="70" cy="70" r="58" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}"/></svg><div><b id="gn">0</b><span>DE 100</span></div></div><div class="lv">Teu nível</div><h3>${T[0]}</h3><p>${T[1]}</p><div class="rx"><div class="w"><small>O que mais te trava</small><b>${Q[wi].p}</b></div><div class="n"><small>Teu primeiro passo</small><b>${NX[Q[wi].p]}</b></div></div><a class="btn" href="${CK}" target="_blank" rel="noopener"><span>Quero subir meu Glow Score</span><i>→</i></a><button type="button" class="qre">Refazer</button></div>`;
- requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#gv').style.strokeDashoffset=(C*(1-sc/100)).toFixed(1)}));
+function drawQ(){const it=Q[qi];qn.textContent=`Pergunta ${qi+1} de ${Q.length}`;qbi.forEach((x,k)=>x.classList.toggle('on',k<=qi));
+ qb.innerHTML=`<h3>${it.q}</h3><div class="qo">${it.o.map((o,j)=>`<button type="button" data-j="${j}"><b>${'ABC'[j]}</b>${o}</button>`).join('')}</div>`}
+function drawR(){const sum=ans.reduce((a,b)=>a+b,0),sc=Math.round(26+sum*4.3),gap=92-sc;
+ const H=sc<40?'Bem abaixo do teu potencial.':sc<55?'Abaixo do teu potencial.':'Ainda abaixo do teu potencial.';
+ qn.textContent='Resultado';qbi.forEach(x=>x.classList.add('on'));
+ qb.innerHTML=`<div class="qr"><div class="gsr"><svg viewBox="0 0 140 140"><circle class="t" cx="70" cy="70" r="58" pathLength="100"/><circle class="pt" cx="70" cy="70" r="58" pathLength="100" stroke-dasharray="0 ${sc} ${92-sc} 100"/><circle class="v" id="gv" cx="70" cy="70" r="58" pathLength="100" stroke-dasharray="0 100"/></svg><div><b id="gn">0</b><span>DE 100</span></div><em class="tgt">90+</em></div><div class="lv">Teu Glow Score</div><h3>${H}</h3><p>Faltam <b>${gap} pontos</b> pro teu 90+. No Apolo você descobre onde, e a gente te ensina.</p><a class="btn" href="${CK}" target="_blank" rel="noopener"><span>Quero chegar no 90+</span><i>→</i></a></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#gv').style.strokeDasharray=`${sc} 100`}));
  const gn=$('#gn');if(RM){gn.textContent=sc;return}const t0=performance.now();(function a(t){const k=clamp((t-t0)/1400,0,1);gn.textContent=Math.round(sc*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(a)})(t0)}
 qb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.classList.contains('qre')){ans=[];qi=0;swap(drawQ);return}
  if(b.dataset.j==null)return;
  b.classList.add('on');ans[qi]=+b.dataset.j;
- setTimeout(()=>swap(()=>{qi++;qi<3?drawQ():drawR()}),240)});
+ setTimeout(()=>swap(()=>{qi++;qi<Q.length?drawQ():drawR()}),240)});
 drawQ();
 
 /* resultados: um slider, vários casos (as fotos dos alunos são cortadas na hora, cada lado vira antes/depois) */
