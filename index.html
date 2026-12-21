@@ -46,7 +46,7 @@ h2 span{color:var(--hot)}
 .ping{animation:ping 2.2s 1s infinite}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--rd,0s)}
 .js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.wm,.vo b{animation:none!important}.tt{animation-duration:90s!important}.js .rv{transform:none!important}}
 </style>
 </head>
 <body>
@@ -411,7 +411,7 @@ footer a{text-decoration:underline}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),RM=false;
 const CK='https://pay.cakto.com.br/wgzw8fh_1246972';
 const safe=f=>{try{f()}catch(e){console.error(e)}};
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms||12)}catch(e){}};
@@ -517,7 +517,7 @@ safe(()=>{
     const hd=f[4].slice(0,3).map((m,i)=>'<li><small>'+n2(v+i+1)+'</small><span aria-hidden="true">'+m+'</span></li>').join('');
     return '<div class="ph"><div class="rn" aria-hidden="true">'+f[0]+'</div><h3>'+f[1].toUpperCase()+'</h3><p class="tg">'+f[2]+'</p><span class="ct">Fase '+f[0]+' · '+(v+h)+' protocolos</span><ol>'+it+'</ol><div class="vt"><ol>'+hd+'</ol><div class="vo"><b>+'+h+' OCULTOS</b><span>'+lock+'Só abre lá dentro</span></div></div></div>'}).join('')
    +'<div class="ph fx"><div class="rn" aria-hidden="true">✦</div><h3>FÊNIX</h3><p class="tg">O protocolo final. Só abre pra quem passou pelas 5 fases.</p><ol><li class="x"><small>??</small><span aria-hidden="true">Protocolo classificado</span><em>'+lock+'SÓ LÁ DENTRO</em></li></ol></div>';
-  if(!RM){const H=$$('.vt li');setInterval(()=>{if(document.hidden)return;const el=H[Math.floor(Math.random()*H.length)];el.classList.add('gl');setTimeout(()=>el.classList.remove('gl'),140);setTimeout(()=>{el.classList.add('gl');setTimeout(()=>el.classList.remove('gl'),90)},260)},1700)}
+  if(!CALM){const H=$$('.vt li');setInterval(()=>{if(document.hidden)return;const el=H[Math.floor(Math.random()*H.length)];el.classList.add('gl');setTimeout(()=>el.classList.remove('gl'),140);setTimeout(()=>{el.classList.add('gl');setTimeout(()=>el.classList.remove('gl'),90)},260)},1700)}
   const sP=$('#sP'),sX=$('#sX');
   const count=(el,to)=>{if(RM){el.textContent=to;return}const t0=performance.now();(function a(now){const k=Math.min(1,(now-t0)/1600);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(a)})(t0)};
   if(!('IntersectionObserver' in window)){sP.textContent=tot;sX.textContent=hid;return}
@@ -533,7 +533,7 @@ safe(()=>{
   function upd(){const n=idx();if(n!==cur&&cur>=0)buzz(6);cur=n;db.forEach((d,i)=>d.classList.toggle('on',i===cur));cards.forEach((c,i)=>c.classList.toggle('act',i===cur));if(cur>0)hint.style.opacity='0'}
   car.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
   db.forEach((d,i)=>d.addEventListener('click',()=>car.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:'smooth'})));
-  if(RM)return;let done=false;
+  if(CALM)return;let done=false;
   const co=new IntersectionObserver(e=>{if(!e[0].isIntersecting||done)return;done=true;co.disconnect();setTimeout(()=>{if(car.scrollLeft>5)return;car.scrollTo({left:70,behavior:'smooth'});setTimeout(()=>car.scrollTo({left:0,behavior:'smooth'}),550)},500)},{threshold:.6});co.observe(car);
 });
 
